@@ -1,0 +1,28 @@
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f4f4f4;
+}
+
+textarea {
+    width: 60%;
+    height: 100px;
+    margin: 10px;
+}
+
+.selectors {
+    margin: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+#outputText {
+    margin-top: 20px;
+    padding: 10px;
+    background: white;
+    min-height: 50px;
+}

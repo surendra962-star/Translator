@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Language Translator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>🌍 Language Translator</h1>
+
+<textarea id="inputText" placeholder="Enter text"></textarea>
+
+<div class="selectors">
+    <select id="sourceLang">
+        <option value="en">English</option>
+        <option value="te">Telugu</option>
+        <option value="hi">Hindi</option>
+    </select>
+
+    ➡️
+
+    <select id="targetLang">
+        <option value="te">Telugu</option>
+        <option value="hi">Hindi</option>
+        <option value="en">English</option>
+    </select>
+</div>
+
+<button onclick="translateText()">Translate</button>
+
+<h3>Translated Text:</h3>
+<div id="outputText"></div>
+
+<button onclick="copyText()">📋 Copy</button>
+<button onclick="speakText()">🔊 Speak</button>
+
+<script>
+function translateText() {
+    let text = document.getElementById("inputText").value;
+    let src = document.getElementById("sourceLang").value;
+    let dest = document.getElementById("targetLang").value;
+
+    fetch('/translate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, src, dest })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("outputText").innerText = data.translated_text;
+    });
+}
+
+function copyText() {
+    let text = document.getElementById("outputText").innerText;
+    navigator.clipboard.writeText(text);
+    alert("Copied!");
+}
+
+function speakText() {
+    let text = document.getElementById("outputText").innerText;
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.lang = 'en-US';
+    window.speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
